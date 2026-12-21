@@ -7,6 +7,4 @@ sudo mkdir -p /home/vagrant/.kube
 sudo cp /etc/rancher/k3s/k3s.yaml /home/vagrant/.kube/config
 sudo chown -R vagrant:vagrant /home/vagrant/.kube
 
-TOKEN=$(sudo cat /var/lib/rancher/k3s/server/node-token)
-mkdir /vagrant
-echo $TOKEN > /vagrant/token
+cp /var/lib/rancher/k3s/server/node-token /vagrant/token
