@@ -10,3 +10,10 @@ export K3S_TOKEN="$TOKEN"
 export INSTALL_K3S_EXEC="server --node-ip=$IP --advertise-address=$IP --flannel-iface=eth1 --write-kubeconfig-mode=644"
 
 curl -sfL https://get.k3s.io | sh -
+
+until kubectl get nodes 2>/dev/null | grep -q '\bReady\b'; do
+    echo "[INFO] Waiting for the node to launch"
+    sleep 2
+done
+
+# kubectl apply -f /vagrant/confs/app1.yaml
