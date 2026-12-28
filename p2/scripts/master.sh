@@ -8,3 +8,10 @@ sudo cp /etc/rancher/k3s/k3s.yaml /home/vagrant/.kube/config
 sudo chown -R vagrant:vagrant /home/vagrant/.kube
 
 cp /var/lib/rancher/k3s/server/node-token /vagrant/token
+
+until kubectl get nodes 2>/dev/null | grep -q '\bReady\b'; do
+    echo "waiting for the node to launch"
+    sleep 2
+done
+
+kubectl apply -f /vagrant/confs/.
