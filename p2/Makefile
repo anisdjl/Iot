@@ -9,6 +9,4 @@ app2:
 app3:
 	curl http://$(IP)
 
-
-
 .PHONY: app1 app2 app3

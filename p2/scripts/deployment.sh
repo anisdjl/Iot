@@ -11,7 +11,7 @@ sudo chown -R vagrant:vagrant /home/vagrant/.kube
 
 cp /var/lib/rancher/k3s/server/node-token /vagrant/token
 
-until kubectl get nodes 2>/dev/null | grep -qi '\bready\b'; do
+until kubectl get nodes 2>/dev/null | grep -q '\bReady\b'; do
     echo "waiting for the node to launch"
     sleep 2
 done
