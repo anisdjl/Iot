@@ -1,28 +1,27 @@
 Vagrant.configure("2") do |config|
   config.vm.box = "debian/trixie64"
-  config.vm.synced_folder ".", "/vagrant", disabled: true
-  
-	config.vm.define "adjeliliS" do |s|
-		s.vm.hostname = "adjeliliS"
-		s.vm.provision "shell", path: "scripts/server.sh"
-		s.vm.network "private_network", ip: "192.168.56.110"
+  master_ip = "192.168.56.110"
 
-		s.vm.provider "libvirt" do |lv|
-			lv.uri = "qemu:///system"
-			lv.cpus = 2
-			lv.memory = 2048
-		end
-	end
+  config.vm.define "eprieurS" do |master|
+    master.vm.hostname = "eprieurS"
+    master.vm.network "private_network", ip: master_ip
+    master.vm.provider "libvirt" do |vb|
+        vb.uri = "qemu:///system"
+        vb.cpus = 2
+        vb.memory = 2024
+    end
+    master.vm.provision "shell", path: "scripts/master.sh"
+  end
 
-	config.vm.define "adjeliliSW" do |sw|
-		sw.vm.hostname = "adjeliliSW"
-		sw.vm.provision "shell", path: "scripts/worker.sh"
-		sw.vm.network "private_network", ip: "192.168.56.111"
+  config.vm.define "eprieurSW" do |worker1|
+    worker1.vm.hostname = "eprieurSW"
+    worker1.vm.network "private_network", ip: "192.168.56.111"
+    worker1.vm.provider "libvirt" do |vb|
+        vb.uri = "qemu:///system"
+        vb.cpus = 2
+        vb.memory = 2024
+    end
+    worker1.vm.provision "shell", path: "scripts/worker.sh", args: [master_ip]
+  end
 
-		sw.vm.provider "libvirt" do |lv|
-			lv.uri = "qemu:///system"
-			lv.cpus = 2
-			lv.memory = 2048
-		end
-	end
 end
