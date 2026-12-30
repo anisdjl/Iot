@@ -1,5 +1,7 @@
 IP = 192.168.56.110
 
+up:
+	vagrant up
 app1:
 	curl -H "Host: app1.com" http://$(IP)
 
@@ -9,4 +11,4 @@ app2:
 app3:
 	curl http://$(IP)
 
-.PHONY: app1 app2 app3
+.PHONY: up app1 app2 app3
