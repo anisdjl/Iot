@@ -16,4 +16,4 @@ until kubectl get nodes 2>/dev/null | grep -q '\bReady\b'; do
     sleep 2
 done
 
-# kubectl apply -f /vagrant/confs/app1.yaml
+kubectl apply -f /vagrant/confs/.
